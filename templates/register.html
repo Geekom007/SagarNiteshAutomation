@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — SAGAR NITESH AUTOMATIONS</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--surface:#1c2128;--accent:#3b82f6;--accent2:#7c3aed;--text:#e6edf3;--text2:#8b949e;--border:rgba(255,255,255,.1);--red:#ef4444;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.reg-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;width:100%;max-width:560px;box-shadow:0 24px 48px rgba(0,0,0,.5);}
+.brand{text-align:center;margin-bottom:28px;}
+.brand-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin:0 auto 12px;}
+.brand-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.reg-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px;}
+.reg-sub{color:var(--text2);font-size:13px;margin-bottom:24px;}
+.form-label{font-size:11.5px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;display:block;}
+.form-control,.form-select{width:100%;background:var(--bg3)!important;border:1px solid var(--border)!important;border-radius:9px!important;padding:10px 13px!important;color:var(--text)!important;font-size:13.5px!important;font-family:'Inter',sans-serif;outline:none;transition:all .2s;}
+.form-control:focus,.form-select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(59,130,246,.12)!important;}
+.form-control::placeholder{color:#484f58;}
+.form-select option{background:var(--bg3);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.mb-3{margin-bottom:14px;}
+.btn-reg{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:9px;padding:12px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px;font-family:'Inter',sans-serif;}
+.btn-reg:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,130,246,.4);}
+.reg-footer{text-align:center;margin-top:20px;font-size:13px;color:var(--text2);}
+.reg-footer a{color:var(--accent);text-decoration:none;font-weight:600;}
+.errorlist{list-style:none;padding:0;margin:3px 0 0;font-size:12px;color:var(--red);}
+.alert-danger{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:var(--red);border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:14px;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="reg-card">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa fa-building"></i></div>
+    <div class="brand-name">SAGAR NITESH AUTOMATIONS</div>
+  </div>
+  <div class="reg-title">Create Account</div>
+  <div class="reg-sub">Join the society management platform</div>
+
+  {% if form.non_field_errors %}
+    <div class="alert-danger">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-row">
+      <div class="mb-3">
+        <label class="form-label">First Name</label>
+        <input type="text" name="first_name" class="form-control" placeholder="First name" value="{{ form.first_name.value|default:'' }}">
+        {% if form.first_name.errors %}<ul class="errorlist">{% for e in form.first_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Last Name</label>
+        <input type="text" name="last_name" class="form-control" placeholder="Last name" value="{{ form.last_name.value|default:'' }}">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" name="username" class="form-control" placeholder="Choose a username" value="{{ form.username.value|default:'' }}" required>
+      {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" placeholder="your@email.com" value="{{ form.email.value|default:'' }}">
+    </div>
+    <div class="form-row">
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input type="text" name="phone" class="form-control" placeholder="Phone number" value="{{ form.phone.value|default:'' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Role</label>
+        <select name="role" class="form-select">
+          <option value="resident">Resident</option>
+          <option value="security">Security Guard</option>
+        </select>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Flat Number <span style="color:var(--text2)">(Residents only)</span></label>
+      <input type="text" name="flat" class="form-control" placeholder="e.g. A-101" value="{{ form.flat.value|default:'' }}">
+    </div>
+    <div class="form-row">
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password1" class="form-control" placeholder="Create password" required>
+        {% if form.password1.errors %}<ul class="errorlist">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="password2" class="form-control" placeholder="Repeat password" required>
+        {% if form.password2.errors %}<ul class="errorlist">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+    <button type="submit" class="btn-reg">Create Account <i class="fa fa-arrow-right ms-2"></i></button>
+  </form>
+  <div class="reg-footer">
+    Already have an account? <a href="{% url 'login' %}">Sign in</a>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

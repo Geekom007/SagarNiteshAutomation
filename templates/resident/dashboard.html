@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block page_title %}My Dashboard{% endblock %}
+{% block page_breadcrumb %}Resident / Home{% endblock %}
+{% block nav_res_dash %}active{% endblock %}
+{% block content %}
+
+<!-- WELCOME BANNER -->
+<div style="background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(124,58,237,.08));border:1px solid rgba(59,130,246,.2);border-radius:14px;padding:22px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+  <div style="width:50px;height:50px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;flex-shrink:0">{{ user.username|first|upper }}</div>
+  <div style="flex:1;min-width:0">
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">Good day, {{ user.get_full_name|default:user.username }}! 👋</div>
+    <div style="color:var(--text2);font-size:13px;margin-top:2px">
+      {% if user.flat %}Flat <strong style="color:var(--accent)">{{ user.flat }}</strong> · {% endif %}
+      {{ "now"|date:"l, F d, Y" }}
+    </div>
+  </div>
+  {% if pending_payment %}
+  <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:12px 16px;text-align:center">
+    <div style="font-size:11px;color:var(--yellow);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px">Due Payment</div>
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--yellow)">₹{{ pending_payment.amount }}</div>
+    <div style="font-size:11px;color:var(--text2)">{{ pending_payment.month }} {{ pending_payment.year }}</div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-red"><i class="fa fa-exclamation-circle"></i></div><div class="stat-label">Open Complaints</div><div class="stat-value" style="color:var(--red)">{{ open_count }}</div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-green"><i class="fa fa-check-circle"></i></div><div class="stat-label">Resolved</div><div class="stat-value" style="color:var(--green)">{{ resolved_count }}</div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-teal"><i class="fa fa-rupee-sign"></i></div><div class="stat-label">Payments</div><div class="stat-value">{{ my_maintenance.count }}</div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-purple"><i class="fa fa-door-open"></i></div><div class="stat-label">Visitors</div><div class="stat-value">{{ my_visitors|length }}</div></div>
+  </div>
+</div>
+
+<!-- NOTICES + COMPLAINTS -->
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="sna-card">
+      <div class="sna-card-header">
+        <div class="sna-card-title"><i class="fa fa-bullhorn" style="color:var(--yellow)"></i> Latest Notices</div>
+        <a href="{% url 'resident_notices' %}" class="btn-sna-outline btn-sna-sm">View All</a>
+      </div>
+      <div style="padding:0">
+        {% for n in latest_notices %}
+        <div style="padding:14px 20px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+            <div style="font-size:13.5px;font-weight:600">{{ n.title }}</div>
+            <span class="sna-badge badge-{{ n.priority }}" style="flex-shrink:0">{{ n.priority }}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text2)">{{ n.description|truncatechars:80 }}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px">{{ n.created_at|date:"M d, Y" }}</div>
+        </div>
+        {% empty %}
+        <div style="padding:24px;text-align:center;color:var(--text2);font-size:13px">No notices available.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="sna-card">
+      <div class="sna-card-header">
+        <div class="sna-card-title"><i class="fa fa-exclamation-circle" style="color:var(--red)"></i> My Complaints</div>
+        <a href="{% url 'resident_submit_complaint' %}" class="btn-sna-primary btn-sna-sm"><i class="fa fa-plus me-1"></i>New</a>
+      </div>
+      <div style="padding:0">
+        {% for c in my_complaints %}
+        <div style="padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.title }}</div>
+            <div style="font-size:12px;color:var(--text2)">{{ c.category|title }} · {{ c.created_at|date:"M d" }}</div>
+          </div>
+          <span class="sna-badge badge-{{ c.status }}">{{ c.get_status_display }}</span>
+        </div>
+        {% empty %}
+        <div style="padding:24px;text-align:center;color:var(--text2);font-size:13px">
+          <i class="fa fa-smile-beam" style="font-size:28px;opacity:.3;display:block;margin-bottom:8px"></i>
+          No complaints! Enjoying your stay.
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

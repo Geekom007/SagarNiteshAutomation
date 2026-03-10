@@ -1,0 +1,22 @@
+/* SAGAR NITESH AUTOMATIONS — Custom Styles (optional overrides) */
+
+/* Flat number badges */
+.flat-badge {
+  background: rgba(59,130,246,.1);
+  color: #3b82f6;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Responsive table wrapper */
+.table-responsive-sna {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #21262d; border-radius: 3px; }

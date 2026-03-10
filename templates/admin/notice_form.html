@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Notice{% endblock %}
+{% block page_title %}{{ action }} Notice{% endblock %}
+{% block page_breadcrumb %}Admin / Notices / {{ action }}{% endblock %}
+{% block nav_notices %}active{% endblock %}
+{% block content %}
+<div class="page-header"><h1>{{ action }} Notice</h1></div>
+<div class="sna-card" style="max-width:600px">
+  <div class="sna-card-header"><div class="sna-card-title"><i class="fa fa-bullhorn" style="color:var(--yellow)"></i> Notice Details</div></div>
+  <div class="sna-card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label">{{ field.label }}</label>{{ field }}
+        {% if field.errors %}<div style="font-size:12px;color:var(--red);margin-top:4px">{{ field.errors.0 }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="submit" class="btn-sna-primary"><i class="fa fa-save me-2"></i>{{ action }}</button>
+        <a href="{% url 'admin_notices' %}" class="btn-sna-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

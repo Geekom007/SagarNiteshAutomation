@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Submit Complaint{% endblock %}
+{% block page_title %}Submit Complaint{% endblock %}
+{% block page_breadcrumb %}Resident / New Complaint{% endblock %}
+{% block nav_new_complaint %}active{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Submit a Complaint</h1><p>Describe your issue and we'll address it promptly.</p></div>
+<div class="sna-card" style="max-width:600px">
+  <div class="sna-card-header"><div class="sna-card-title"><i class="fa fa-exclamation-circle" style="color:var(--red)"></i> Complaint Details</div></div>
+  <div class="sna-card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label">{{ field.label }}</label>{{ field }}
+        {% if field.errors %}<div style="font-size:12px;color:var(--red);margin-top:4px">{{ field.errors.0 }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="submit" class="btn-sna-primary"><i class="fa fa-paper-plane me-2"></i>Submit Complaint</button>
+        <a href="{% url 'resident_complaints' %}" class="btn-sna-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

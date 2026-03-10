@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Manage Flats{% endblock %}
+{% block page_title %}Flats{% endblock %}
+{% block page_breadcrumb %}Admin / Flats{% endblock %}
+{% block nav_flats %}active{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div><h1>Flats & Blocks</h1><p>Manage all society flats</p></div>
+  <a href="{% url 'admin_add_flat' %}" class="btn-sna-primary"><i class="fa fa-plus me-2"></i>Add Flat</a>
+</div>
+<form method="get" class="mb-3">
+  <div class="search-group" style="max-width:340px">
+    <i class="fa fa-search"></i>
+    <input name="q" value="{{ q }}" placeholder="Search by flat no., block...">
+    <button type="submit" style="background:var(--accent);border:none;color:#fff;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer">Go</button>
+  </div>
+</form>
+<div class="sna-card">
+  <div class="sna-card-header">
+    <div class="sna-card-title"><i class="fa fa-building" style="color:var(--accent2)"></i> All Flats ({{ flats.count }})</div>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Flat No.</th><th>Block</th><th>Floor</th><th>Type</th><th>Area</th><th>Owner</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for f in flats %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td><strong>{{ f.flat_number }}</strong></td>
+          <td class="td-muted">Block {{ f.block }}</td>
+          <td class="td-muted">{{ f.floor }}</td>
+          <td class="td-muted">{{ f.flat_type }}</td>
+          <td class="td-muted">{{ f.area }}</td>
+          <td>{{ f.owner.get_full_name|default:f.owner.username|default:"—" }}</td>
+          <td><span class="sna-badge {% if f.is_occupied %}badge-active{% else %}badge-pending{% endif %}">{% if f.is_occupied %}Occupied{% else %}Vacant{% endif %}</span></td>
+          <td>
+            <div style="display:flex;gap:6px">
+              <a href="{% url 'admin_edit_flat' f.pk %}" class="btn-sna-warning btn-sna-sm"><i class="fa fa-edit"></i></a>
+              <a href="{% url 'admin_delete_flat' f.pk %}" class="btn-sna-danger btn-sna-sm"><i class="fa fa-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text2)">No flats found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

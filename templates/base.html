@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}SAGAR NITESH AUTOMATIONS{% endblock %} — Society Management</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0d1117;
+  --bg2:      #161b22;
+  --bg3:      #21262d;
+  --surface:  #1c2128;
+  --border:   rgba(255,255,255,0.08);
+  --border2:  rgba(255,255,255,0.15);
+  --accent:   #3b82f6;
+  --accent2:  #7c3aed;
+  --green:    #22c55e;
+  --red:      #ef4444;
+  --yellow:   #f59e0b;
+  --teal:     #14b8a6;
+  --text:     #e6edf3;
+  --text2:    #8b949e;
+  --text3:    #484f58;
+  --sidebar-w: 260px;
+  --topbar-h:  62px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w); background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 200;
+  transition: transform .3s ease;
+}
+.sidebar-brand {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.brand-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #fff;
+}
+.brand-text { min-width: 0; }
+.brand-name {
+  font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 800;
+  line-height: 1.2; color: var(--text);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand-sub { font-size: 10px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; }
+.sidebar-user {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.av-admin    { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+.av-resident { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.av-security { background: linear-gradient(135deg, var(--green), var(--teal)); color: #fff; }
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role-badge {
+  display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; padding: 1px 7px; border-radius: 20px; margin-top: 2px;
+}
+.rb-admin    { background: rgba(245,158,11,.15); color: #f59e0b; }
+.rb-resident { background: rgba(59,130,246,.15);  color: var(--accent); }
+.rb-security { background: rgba(34,197,94,.15);   color: var(--green); }
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 0; }
+.nav-section {
+  padding: 10px 18px 4px; font-size: 10px; font-weight: 600;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 1.2px;
+}
+.nav-link-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; color: var(--text2); text-decoration: none;
+  font-size: 13.5px; transition: all .15s;
+  border-left: 3px solid transparent; cursor: pointer;
+}
+.nav-link-item:hover { background: rgba(255,255,255,.04); color: var(--text); }
+.nav-link-item.active { background: rgba(59,130,246,.08); color: var(--accent); border-left-color: var(--accent); }
+.nav-link-item .nav-icon { width: 17px; text-align: center; font-size: 14px; }
+.nav-badge {
+  margin-left: auto; background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px;
+}
+.sidebar-footer { padding: 14px 18px; border-top: 1px solid var(--border); }
+.btn-logout {
+  display: flex; align-items: center; gap: 8px; color: var(--red);
+  font-size: 13.5px; text-decoration: none; transition: opacity .15s;
+}
+.btn-logout:hover { opacity: .7; color: var(--red); }
+
+/* TOPBAR */
+.topbar {
+  position: fixed; top: 0; left: var(--sidebar-w); right: 0; height: var(--topbar-h);
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; z-index: 100;
+}
+.topbar-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; }
+.topbar-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.topbar-btn {
+  width: 34px; height: 34px; background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  color: var(--text2); text-decoration: none; transition: all .15s; font-size: 14px; cursor: pointer;
+}
+.topbar-btn:hover { color: var(--text); }
+
+/* MAIN */
+.main-content { margin-left: var(--sidebar-w); margin-top: var(--topbar-h); min-height: calc(100vh - var(--topbar-h)); padding: 28px; }
+
+/* STAT CARDS */
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px; position: relative;
+  overflow: hidden; transition: all .2s; cursor: default;
+}
+.stat-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.stat-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; margin-bottom: 10px; }
+.stat-value { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.stat-sub { font-size: 12px; color: var(--text2); }
+.stat-icon {
+  position: absolute; right: 18px; top: 18px;
+  width: 42px; height: 42px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.si-blue   { background: rgba(59,130,246,.12);  color: var(--accent); }
+.si-purple { background: rgba(124,58,237,.12);   color: var(--accent2); }
+.si-green  { background: rgba(34,197,94,.12);   color: var(--green); }
+.si-red    { background: rgba(239,68,68,.12);   color: var(--red); }
+.si-yellow { background: rgba(245,158,11,.12);  color: var(--yellow); }
+.si-teal   { background: rgba(20,184,166,.12);  color: var(--teal); }
+
+/* CARD */
+.sna-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 22px; }
+.sna-card-header {
+  padding: 16px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sna-card-title { font-family: 'Syne', sans-serif; font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.sna-card-body { padding: 22px; }
+
+/* TABLE */
+.sna-table { width: 100%; border-collapse: collapse; }
+.sna-table thead th {
+  padding: 11px 16px; text-align: left; font-size: 11px;
+  letter-spacing: .8px; text-transform: uppercase; color: var(--text3);
+  font-weight: 600; background: var(--bg3); border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.sna-table tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+.sna-table tbody tr:last-child { border-bottom: none; }
+.sna-table tbody tr:hover { background: rgba(255,255,255,.02); }
+.sna-table tbody td { padding: 12px 16px; font-size: 13.5px; vertical-align: middle; }
+.td-muted { color: var(--text2) !important; }
+
+/* BADGES */
+.sna-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .3px; white-space: nowrap;
+}
+.sna-badge::before { content:''; width:5px; height:5px; border-radius:50%; }
+.badge-paid,.badge-resolved,.badge-inside,.badge-active {
+  background: rgba(34,197,94,.1); color: var(--green);
+}
+.badge-paid::before,.badge-resolved::before,.badge-inside::before,.badge-active::before { background: var(--green); }
+.badge-pending,.badge-open {
+  background: rgba(239,68,68,.1); color: var(--red);
+}
+.badge-pending::before,.badge-open::before { background: var(--red); }
+.badge-inprogress {
+  background: rgba(59,130,246,.1); color: var(--accent);
+}
+.badge-inprogress::before { background: var(--accent); }
+.badge-exited {
+  background: rgba(100,100,120,.15); color: var(--text2);
+}
+.badge-exited::before { background: var(--text2); }
+.badge-high   { background: rgba(239,68,68,.1); color: var(--red); }
+.badge-medium { background: rgba(245,158,11,.1); color: var(--yellow); }
+.badge-low    { background: rgba(34,197,94,.1); color: var(--green); }
+
+/* FORMS */
+.sna-form-control, .form-control, .form-select {
+  background: var(--bg3) !important; border: 1px solid var(--border2) !important;
+  border-radius: 9px !important; color: var(--text) !important;
+  font-size: 13.5px !important; padding: 10px 14px !important;
+  transition: all .2s !important;
+}
+.sna-form-control:focus, .form-control:focus, .form-select:focus {
+  outline: none !important; box-shadow: 0 0 0 3px rgba(59,130,246,.15) !important;
+  border-color: var(--accent) !important;
+}
+.form-select option { background: var(--surface); }
+.form-label { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+.form-text { font-size: 12px; color: var(--text3); }
+.invalid-feedback { font-size: 12px; }
+
+/* BUTTONS */
+.btn-sna-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; color: #fff; font-weight: 600; font-size: 13.5px;
+  border-radius: 9px; padding: 10px 22px; transition: all .15s; cursor: pointer;
+}
+.btn-sna-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(59,130,246,.35); color: #fff; }
+.btn-sna-outline {
+  background: transparent; border: 1px solid var(--border2); color: var(--text2);
+  font-weight: 600; font-size: 13px; border-radius: 9px; padding: 8px 18px; transition: all .15s;
+}
+.btn-sna-outline:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.btn-sna-danger { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.2); color: var(--red); font-size: 13px; border-radius: 9px; padding: 7px 14px; }
+.btn-sna-danger:hover { background: rgba(239,68,68,.2); color: var(--red); }
+.btn-sna-success { background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.2); color: var(--green); font-size: 13px; border-radius: 9px; padding: 7px 14px; }
+.btn-sna-success:hover { background: rgba(34,197,94,.2); color: var(--green); }
+.btn-sna-warning { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.2); color: var(--yellow); font-size: 13px; border-radius: 9px; padding: 7px 14px; }
+.btn-sna-warning:hover { background: rgba(245,158,11,.2); color: var(--yellow); }
+.btn-sna-sm { padding: 5px 12px !important; font-size: 12px !important; }
+
+/* ALERTS */
+.alert { border-radius: 10px; font-size: 13.5px; border: none; }
+.alert-success { background: rgba(34,197,94,.1);   color: var(--green);  border: 1px solid rgba(34,197,94,.2); }
+.alert-danger  { background: rgba(239,68,68,.1);   color: var(--red);    border: 1px solid rgba(239,68,68,.2); }
+.alert-info    { background: rgba(59,130,246,.1);  color: var(--accent); border: 1px solid rgba(59,130,246,.2); }
+.alert-warning { background: rgba(245,158,11,.1);  color: var(--yellow); border: 1px solid rgba(245,158,11,.2); }
+
+/* PAGE HEADER */
+.page-header { margin-bottom: 24px; }
+.page-header h1 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+.page-header p { color: var(--text2); font-size: 13.5px; margin-top: 3px; }
+
+/* SEARCH BOX */
+.search-group { display: flex; align-items: center; gap: 8px; background: var(--bg3); border: 1px solid var(--border2); border-radius: 9px; padding: 8px 14px; }
+.search-group input { background: none; border: none; outline: none; color: var(--text); font-size: 13.5px; flex: 1; font-family: 'Inter', sans-serif; }
+.search-group input::placeholder { color: var(--text3); }
+.search-group i { color: var(--text3); font-size: 13px; }
+
+/* MOBILE */
+.sidebar-toggle { display: none; }
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .topbar { left: 0; }
+  .sidebar-toggle { display: flex; }
+  .main-content { padding: 16px; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+
+/* FOOTER */
+.sna-footer { text-align: center; padding: 18px; color: var(--text3); font-size: 12px; border-top: 1px solid var(--border); margin-top: 12px; }
+</style>
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+{% if user.is_authenticated %}
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fa fa-building"></i></div>
+    <div class="brand-text">
+      <div class="brand-name">SAGAR NITESH<br>AUTOMATIONS</div>
+      <div class="brand-sub">Society System</div>
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar av-{{ user.role }}">{{ user.username|first|upper }}</div>
+    <div class="user-info">
+      <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+      <div><span class="user-role-badge rb-{{ user.role }}">{{ user.get_role_display }}</span></div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    {% if user.role == 'admin' %}
+      <div class="nav-section">Overview</div>
+      <a href="{% url 'admin_dashboard' %}" class="nav-link-item {% block nav_admin_dash %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-chart-pie"></i></span> Dashboard
+      </a>
+      <div class="nav-section">Management</div>
+      <a href="{% url 'admin_residents' %}" class="nav-link-item {% block nav_residents %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-users"></i></span> Residents
+      </a>
+      <a href="{% url 'admin_flats' %}" class="nav-link-item {% block nav_flats %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-building"></i></span> Flats
+      </a>
+      <a href="{% url 'admin_maintenance' %}" class="nav-link-item {% block nav_maint %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-rupee-sign"></i></span> Maintenance
+      </a>
+      <a href="{% url 'admin_complaints' %}" class="nav-link-item {% block nav_complaints %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-exclamation-circle"></i></span> Complaints
+      </a>
+      <div class="nav-section">Communication</div>
+      <a href="{% url 'admin_notices' %}" class="nav-link-item {% block nav_notices %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-bullhorn"></i></span> Notices
+      </a>
+      <a href="{% url 'admin_visitors' %}" class="nav-link-item {% block nav_visitors %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-door-open"></i></span> Visitor Logs
+      </a>
+      <a href="{% url 'admin_security_staff' %}" class="nav-link-item {% block nav_security %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-shield-alt"></i></span> Security Staff
+      </a>
+
+    {% elif user.role == 'resident' %}
+      <div class="nav-section">My Dashboard</div>
+      <a href="{% url 'resident_dashboard' %}" class="nav-link-item {% block nav_res_dash %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-home"></i></span> Dashboard
+      </a>
+      <div class="nav-section">Services</div>
+      <a href="{% url 'resident_submit_complaint' %}" class="nav-link-item {% block nav_new_complaint %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-plus-circle"></i></span> New Complaint
+      </a>
+      <a href="{% url 'resident_complaints' %}" class="nav-link-item {% block nav_res_complaints %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-exclamation-circle"></i></span> My Complaints
+      </a>
+      <a href="{% url 'resident_maintenance' %}" class="nav-link-item {% block nav_res_maint %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-rupee-sign"></i></span> Maintenance
+      </a>
+      <a href="{% url 'resident_notices' %}" class="nav-link-item {% block nav_res_notices %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-bullhorn"></i></span> Notices
+      </a>
+      <a href="{% url 'resident_visitors' %}" class="nav-link-item {% block nav_res_visitors %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-door-open"></i></span> My Visitors
+      </a>
+
+    {% elif user.role == 'security' %}
+      <div class="nav-section">Security</div>
+      <a href="{% url 'security_dashboard' %}" class="nav-link-item {% block nav_sec_dash %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-shield-alt"></i></span> Dashboard
+      </a>
+      <div class="nav-section">Visitors</div>
+      <a href="{% url 'security_add_visitor' %}" class="nav-link-item {% block nav_add_visitor %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-user-plus"></i></span> Add Entry
+      </a>
+      <a href="{% url 'security_visitors' %}" class="nav-link-item {% block nav_sec_visitors %}{% endblock %}">
+        <span class="nav-icon"><i class="fa fa-list"></i></span> Visitor Records
+      </a>
+    {% endif %}
+
+    <div class="nav-section">Account</div>
+    <a href="{% url 'profile' %}" class="nav-link-item {% block nav_profile %}{% endblock %}">
+      <span class="nav-icon"><i class="fa fa-user"></i></span> Profile
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="{% url 'logout' %}" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Sign Out</a>
+  </div>
+</aside>
+
+<!-- ═══ TOPBAR ═══ -->
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="topbar-btn sidebar-toggle border-0" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <i class="fa fa-bars"></i>
+    </button>
+    <div>
+      <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+      <div class="topbar-sub">{% block page_breadcrumb %}Home{% endblock %}</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <a href="{% url 'profile' %}" class="topbar-btn" title="Profile"><i class="fa fa-user"></i></a>
+    <a href="{% url 'logout' %}" class="topbar-btn" title="Logout"><i class="fa fa-sign-out-alt" style="color:var(--red)"></i></a>
+  </div>
+</header>
+
+<!-- ═══ CONTENT ═══ -->
+<main class="main-content">
+
+{% endif %}
+
+{% if messages %}
+  <div class="mb-3">
+    {% for msg in messages %}
+      <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        <i class="fa {% if msg.tags == 'success' %}fa-check-circle{% elif msg.tags == 'error' or msg.tags == 'danger' %}fa-times-circle{% else %}fa-info-circle{% endif %} me-2"></i>
+        {{ msg }}
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+{% if user.is_authenticated %}
+  <footer class="sna-footer">
+    &copy; 2025 <strong>SAGAR NITESH AUTOMATIONS</strong> — Society Management System. All rights reserved.
+  </footer>
+</main>
+{% endif %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// Close sidebar when clicking outside on mobile
+document.addEventListener('click', function(e) {
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar && window.innerWidth <= 768) {
+    if (!sidebar.contains(e.target) && !e.target.closest('.sidebar-toggle')) {
+      sidebar.classList.remove('open');
+    }
+  }
+});
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Visitor Records{% endblock %}
+{% block page_title %}Visitor Records{% endblock %}
+{% block page_breadcrumb %}Security / Visitors{% endblock %}
+{% block nav_sec_visitors %}active{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div><h1>All Visitor Records</h1></div>
+  <a href="{% url 'security_add_visitor' %}" class="btn-sna-success"><i class="fa fa-user-plus me-2"></i>New Entry</a>
+</div>
+<form method="get" class="mb-3 d-flex gap-2 flex-wrap">
+  <div class="search-group" style="flex:1;min-width:200px;max-width:320px">
+    <i class="fa fa-search"></i><input name="q" value="{{ q }}" placeholder="Name, flat, phone...">
+  </div>
+  <select name="status" class="form-select" style="width:160px" onchange="this.form.submit()">
+    <option value="">All Status</option>
+    <option value="inside" {% if status_filter == 'inside' %}selected{% endif %}>Inside</option>
+    <option value="exited" {% if status_filter == 'exited' %}selected{% endif %}>Exited</option>
+  </select>
+  <button type="submit" class="btn-sna-primary btn-sna-sm">Filter</button>
+  <a href="{% url 'security_visitors' %}" class="btn-sna-outline btn-sna-sm">Reset</a>
+</form>
+<div class="sna-card">
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Flat</th><th>Vehicle</th><th>Purpose</th><th>Entry</th><th>Exit</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for v in visitors %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td><strong>{{ v.name }}</strong></td>
+          <td class="td-muted">{{ v.phone }}</td>
+          <td><span style="background:rgba(20,184,166,.1);color:var(--teal);padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600">{{ v.flat }}</span></td>
+          <td class="td-muted">{{ v.vehicle_number|default:"—" }}</td>
+          <td class="td-muted">{{ v.purpose }}</td>
+          <td class="td-muted">{{ v.entry_time|date:"M d, H:i" }}</td>
+          <td class="td-muted">{{ v.exit_time|date:"H:i, M d"|default:"—" }}</td>
+          <td><span class="sna-badge badge-{{ v.status }}">{{ v.get_status_display }}</span></td>
+          <td>
+            {% if v.status == 'inside' %}
+            <a href="{% url 'security_mark_exit' v.pk %}" class="btn-sna-danger btn-sna-sm"><i class="fa fa-sign-out-alt"></i> Exit</a>
+            {% else %}<span class="td-muted" style="font-size:12px">—</span>{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="10" style="text-align:center;padding:32px;color:var(--text2)">No records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Security Dashboard{% endblock %}
+{% block page_title %}Security Dashboard{% endblock %}
+{% block page_breadcrumb %}Security / Home{% endblock %}
+{% block nav_sec_dash %}active{% endblock %}
+{% block content %}
+<!-- BANNER -->
+<div style="background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(20,184,166,.06));border:1px solid rgba(34,197,94,.15);border-radius:14px;padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+  <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--green),var(--teal));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px">🛡️</div>
+  <div style="flex:1;min-width:0">
+    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800">Security Control Center</div>
+    <div style="color:var(--text2);font-size:13px;margin-top:1px">Gate Duty · {{ "now"|date:"l, F d, Y" }}</div>
+  </div>
+  <a href="{% url 'security_add_visitor' %}" class="btn-sna-success"><i class="fa fa-user-plus me-2"></i>Register Visitor</a>
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-teal"><i class="fa fa-door-open"></i></div><div class="stat-label">Today's Visitors</div><div class="stat-value">{{ today_count }}</div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-green"><i class="fa fa-user-check"></i></div><div class="stat-label">Inside Now</div><div class="stat-value" style="color:var(--green)">{{ inside_count }}</div></div>
+  </div>
+</div>
+
+<!-- CURRENTLY INSIDE -->
+<div class="sna-card mb-3">
+  <div class="sna-card-header">
+    <div class="sna-card-title">
+      <span style="width:9px;height:9px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>
+      Currently Inside Society ({{ inside_count }})
+    </div>
+    <a href="{% url 'security_add_visitor' %}" class="btn-sna-primary btn-sna-sm"><i class="fa fa-plus me-1"></i>New Entry</a>
+  </div>
+  <div class="sna-card-body" style="padding:16px">
+    {% for v in inside_visitors %}
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="width:42px;height:42px;background:linear-gradient(135deg,var(--accent3|default:'#14b8a6'),var(--accent));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👤</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:700">{{ v.name }}</div>
+        <div style="font-size:12.5px;color:var(--text2);margin-top:2px">
+          📱 {{ v.phone }} &nbsp;·&nbsp; 🏢 Flat {{ v.flat }}
+          {% if v.vehicle_number %} &nbsp;·&nbsp; 🚗 {{ v.vehicle_number }}{% endif %}
+        </div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px">⏰ Entry: {{ v.entry_time|date:"H:i, M d" }}</div>
+      </div>
+      <a href="{% url 'security_mark_exit' v.pk %}" class="btn-sna-danger btn-sna-sm" onclick="return confirm('Record exit for {{ v.name }}?')">
+        <i class="fa fa-sign-out-alt me-1"></i> Exit
+      </a>
+    </div>
+    {% empty %}
+    <div style="text-align:center;padding:30px;color:var(--text2)">
+      <i class="fa fa-check-circle" style="font-size:32px;color:var(--green);opacity:.5;display:block;margin-bottom:8px"></i>
+      No visitors currently inside.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- RECENT ENTRIES -->
+<div class="sna-card">
+  <div class="sna-card-header">
+    <div class="sna-card-title"><i class="fa fa-list" style="color:var(--accent)"></i> Recent Visitor Activity</div>
+    <a href="{% url 'security_visitors' %}" class="btn-sna-outline btn-sna-sm">View All</a>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>Name</th><th>Flat</th><th>Phone</th><th>Entry</th><th>Exit</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for v in recent_visitors %}
+        <tr>
+          <td><strong>{{ v.name }}</strong></td>
+          <td><span style="background:rgba(20,184,166,.1);color:var(--teal);padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600">{{ v.flat }}</span></td>
+          <td class="td-muted">{{ v.phone }}</td>
+          <td class="td-muted">{{ v.entry_time|date:"M d, H:i" }}</td>
+          <td class="td-muted">{{ v.exit_time|date:"H:i"|default:"—" }}</td>
+          <td><span class="sna-badge badge-{{ v.status }}">{{ v.get_status_display }}</span></td>
+          <td>
+            {% if v.status == 'inside' %}
+            <a href="{% url 'security_mark_exit' v.pk %}" class="btn-sna-danger btn-sna-sm"><i class="fa fa-sign-out-alt"></i> Exit</a>
+            {% else %}
+            <span class="td-muted" style="font-size:12px">Exited</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text2)">No visitor records.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+@keyframes pulse {0%,100%{opacity:1} 50%{opacity:.4}}
+</style>
+{% endblock %}

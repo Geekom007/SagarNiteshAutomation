@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Notice Board{% endblock %}
+{% block page_title %}Notice Board{% endblock %}
+{% block page_breadcrumb %}Resident / Notices{% endblock %}
+{% block nav_res_notices %}active{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Notice Board</h1><p>All society announcements and updates</p></div>
+<div class="row g-3">
+  {% for n in notices %}
+  <div class="col-md-6 col-lg-4">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;height:100%;display:flex;flex-direction:column;transition:border-color .2s" onmouseover="this.style.borderColor='rgba(59,130,246,.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,.08)'">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px">
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;line-height:1.3">{{ n.title }}</div>
+        <span class="sna-badge badge-{{ n.priority }}" style="flex-shrink:0">
+          {% if n.priority == 'high' %}🔴{% elif n.priority == 'medium' %}🟡{% else %}🟢{% endif %} {{ n.priority|title }}
+        </span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text2);line-height:1.6;flex:1">{{ n.description }}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <i class="fa fa-calendar me-1"></i> {{ n.created_at|date:"M d, Y" }} &nbsp;·&nbsp; Posted by Admin
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12" style="text-align:center;padding:60px;color:var(--text2)">
+    <i class="fa fa-bullhorn" style="font-size:40px;opacity:.2;display:block;margin-bottom:12px"></i>
+    No notices yet.
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

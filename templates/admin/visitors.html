@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Visitor Logs{% endblock %}
+{% block page_title %}Visitor Logs{% endblock %}
+{% block page_breadcrumb %}Admin / Visitors{% endblock %}
+{% block nav_visitors %}active{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Visitor Logs</h1><p>All visitor entry and exit records</p></div>
+<div class="sna-card">
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Flat</th><th>Vehicle</th><th>Entry Time</th><th>Exit Time</th><th>Guard</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for v in visitors %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td><strong>{{ v.name }}</strong></td>
+          <td class="td-muted">{{ v.phone }}</td>
+          <td><span style="background:rgba(20,184,166,.1);color:var(--teal);padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600">{{ v.flat }}</span></td>
+          <td class="td-muted">{{ v.vehicle_number|default:"—" }}</td>
+          <td class="td-muted">{{ v.entry_time|date:"M d, Y H:i" }}</td>
+          <td class="td-muted">{{ v.exit_time|date:"M d, Y H:i"|default:"—" }}</td>
+          <td class="td-muted">{{ v.security_guard.username|default:"—" }}</td>
+          <td><span class="sna-badge badge-{{ v.status }}">{{ v.get_status_display }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text2)">No visitor records.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

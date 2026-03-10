@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Maintenance{% endblock %}
+{% block page_title %}Maintenance{% endblock %}
+{% block page_breadcrumb %}Admin / Maintenance{% endblock %}
+{% block nav_maint %}active{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div><h1>Maintenance Payments</h1><p>Track and manage maintenance dues</p></div>
+  <a href="{% url 'admin_add_maintenance' %}" class="btn-sna-primary"><i class="fa fa-plus me-2"></i>Add Record</a>
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-teal"><i class="fa fa-rupee-sign"></i></div><div class="stat-label">Total Collected</div><div class="stat-value" style="font-size:22px">₹{{ total_collected|floatformat:0 }}</div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-green"><i class="fa fa-check-circle"></i></div><div class="stat-label">Paid Records</div><div class="stat-value">{{ records.count }}</div></div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<form method="get" class="mb-3 d-flex gap-2 flex-wrap">
+  <div class="search-group" style="flex:1;min-width:200px;max-width:320px">
+    <i class="fa fa-search"></i><input name="q" value="{{ q }}" placeholder="Search flat, month...">
+  </div>
+  <select name="status" class="form-select" style="width:160px" onchange="this.form.submit()">
+    <option value="">All Status</option>
+    <option value="paid" {% if status_filter == 'paid' %}selected{% endif %}>Paid</option>
+    <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+  </select>
+  <button type="submit" class="btn-sna-primary btn-sna-sm">Filter</button>
+  <a href="{% url 'admin_maintenance' %}" class="btn-sna-outline btn-sna-sm">Reset</a>
+</form>
+
+<div class="sna-card">
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Flat</th><th>Resident</th><th>Month/Year</th><th>Amount</th><th>Status</th><th>Payment Date</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td><strong>{{ r.flat.flat_number }}</strong></td>
+          <td class="td-muted">{{ r.resident.get_full_name|default:r.resident.username|default:"—" }}</td>
+          <td class="td-muted">{{ r.month }} {{ r.year }}</td>
+          <td><strong style="font-family:'Syne',sans-serif">₹{{ r.amount }}</strong></td>
+          <td><span class="sna-badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+          <td class="td-muted">{{ r.payment_date|date:"M d, Y"|default:"—" }}</td>
+          <td>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              {% if r.status == 'pending' %}
+              <a href="{% url 'admin_mark_paid' r.pk %}" class="btn-sna-success btn-sna-sm"><i class="fa fa-check"></i> Paid</a>
+              {% endif %}
+              <a href="{% url 'admin_edit_maintenance' r.pk %}" class="btn-sna-warning btn-sna-sm"><i class="fa fa-edit"></i></a>
+              <a href="{% url 'admin_delete_maintenance' r.pk %}" class="btn-sna-danger btn-sna-sm"><i class="fa fa-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text2)">No records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

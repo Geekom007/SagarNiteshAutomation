@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Delete{% endblock %}
+{% block page_title %}Delete {{ type }}{% endblock %}
+{% block page_breadcrumb %}Confirm Delete{% endblock %}
+{% block content %}
+<div style="max-width:480px;margin:40px auto">
+  <div class="sna-card">
+    <div class="sna-card-header">
+      <div class="sna-card-title" style="color:var(--red)"><i class="fa fa-exclamation-triangle"></i> Confirm Delete</div>
+    </div>
+    <div class="sna-card-body">
+      <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:16px;margin-bottom:20px;font-size:14px">
+        <i class="fa fa-trash" style="color:var(--red)"></i>
+        Are you sure you want to delete <strong>"{{ obj }}"</strong>? This action cannot be undone.
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <div style="display:flex;gap:10px">
+          <button type="submit" class="btn-sna-danger" style="padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer">
+            <i class="fa fa-trash me-2"></i>Yes, Delete
+          </button>
+          <a href="javascript:history.back()" class="btn-sna-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

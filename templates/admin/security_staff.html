@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Security Staff{% endblock %}
+{% block page_title %}Security Staff{% endblock %}
+{% block page_breadcrumb %}Admin / Security Staff{% endblock %}
+{% block nav_security %}active{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div><h1>Security Staff</h1><p>Manage all security guards</p></div>
+  <a href="{% url 'admin_add_resident' %}" class="btn-sna-primary"><i class="fa fa-plus me-2"></i>Add Staff</a>
+</div>
+<div class="sna-card">
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Phone</th><th>Email</th><th>Status</th><th>Joined</th></tr></thead>
+      <tbody>
+        {% for s in staff %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--teal));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">{{ s.username|first|upper }}</div>
+              <strong>{{ s.get_full_name|default:s.username }}</strong>
+            </div>
+          </td>
+          <td class="td-muted">{{ s.username }}</td>
+          <td class="td-muted">{{ s.phone|default:"—" }}</td>
+          <td class="td-muted">{{ s.email|default:"—" }}</td>
+          <td><span class="sna-badge {% if s.is_active %}badge-active{% else %}badge-pending{% endif %}">{% if s.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td class="td-muted">{{ s.created_at|date:"M d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text2)">No security staff found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

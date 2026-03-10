@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Resident{% endblock %}
+{% block page_title %}{{ action }} Resident{% endblock %}
+{% block page_breadcrumb %}Admin / Residents / {{ action }}{% endblock %}
+{% block nav_residents %}active{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ action }} Resident</h1>
+  <p>{% if action == 'Add' %}Register a new resident{% else %}Update resident information{% endif %}</p>
+</div>
+<div class="sna-card" style="max-width:600px">
+  <div class="sna-card-header">
+    <div class="sna-card-title"><i class="fa fa-user" style="color:var(--accent)"></i> Resident Details</div>
+  </div>
+  <div class="sna-card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div style="font-size:12px;color:var(--red);margin-top:4px">{{ field.errors.0 }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      {% if action == 'Add' %}
+      <div style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:8px;padding:12px;font-size:13px;color:var(--text2);margin-bottom:16px">
+        <i class="fa fa-info-circle" style="color:var(--accent)"></i> Default password will be set to <strong>resident123</strong>. Ask the resident to change it after first login.
+      </div>
+      {% endif %}
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="submit" class="btn-sna-primary"><i class="fa fa-save me-2"></i>{{ action }}</button>
+        <a href="{% url 'admin_residents' %}" class="btn-sna-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

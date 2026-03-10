@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Maintenance{% endblock %}
+{% block page_title %}Maintenance{% endblock %}
+{% block page_breadcrumb %}Resident / Maintenance{% endblock %}
+{% block nav_res_maint %}active{% endblock %}
+{% block content %}
+<div class="page-header"><h1>My Maintenance</h1><p>Payment history and dues for your flat</p></div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-green"><i class="fa fa-rupee-sign"></i></div><div class="stat-label">Total Paid</div><div class="stat-value" style="font-size:22px;color:var(--green)">₹{{ total_paid|floatformat:0 }}</div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card"><div class="stat-icon si-yellow"><i class="fa fa-clock"></i></div><div class="stat-label">Pending</div><div class="stat-value" style="font-size:22px;color:var(--yellow)">₹{{ total_pending|floatformat:0 }}</div></div>
+  </div>
+</div>
+<div class="sna-card">
+  <div class="sna-card-header"><div class="sna-card-title"><i class="fa fa-rupee-sign" style="color:var(--teal)"></i> Payment History</div></div>
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Flat</th><th>Month / Year</th><th>Amount</th><th>Status</th><th>Payment Date</th></tr></thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td><strong>{{ r.flat.flat_number }}</strong></td>
+          <td class="td-muted">{{ r.month }} {{ r.year }}</td>
+          <td><strong style="font-family:'Syne',sans-serif;font-size:15px">₹{{ r.amount }}</strong></td>
+          <td><span class="sna-badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+          <td class="td-muted">{{ r.payment_date|date:"M d, Y"|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text2)">No maintenance records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

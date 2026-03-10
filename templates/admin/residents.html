@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Manage Residents{% endblock %}
+{% block page_title %}Residents{% endblock %}
+{% block page_breadcrumb %}Admin / Residents{% endblock %}
+{% block nav_residents %}active{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div><h1>Residents</h1><p>Manage all registered residents</p></div>
+  <a href="{% url 'admin_add_resident' %}" class="btn-sna-primary"><i class="fa fa-user-plus me-2"></i>Add Resident</a>
+</div>
+
+<!-- SEARCH -->
+<form method="get" class="mb-3">
+  <div class="search-group" style="max-width:380px">
+    <i class="fa fa-search"></i>
+    <input name="q" value="{{ q }}" placeholder="Search by name, email, flat...">
+    <button type="submit" style="background:var(--accent);border:none;color:#fff;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer">Search</button>
+  </div>
+</form>
+
+<div class="sna-card">
+  <div class="sna-card-header">
+    <div class="sna-card-title"><i class="fa fa-users" style="color:var(--accent)"></i> All Residents ({{ users.count }})</div>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="sna-table">
+      <thead><tr><th>#</th><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Flat</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td class="td-muted">{{ forloop.counter }}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">{{ u.username|first|upper }}</div>
+              <div style="font-weight:600">{{ u.get_full_name|default:u.username }}</div>
+            </div>
+          </td>
+          <td class="td-muted">{{ u.username }}</td>
+          <td class="td-muted">{{ u.email|default:"—" }}</td>
+          <td class="td-muted">{{ u.phone|default:"—" }}</td>
+          <td>
+            {% if u.flat %}<span style="background:rgba(59,130,246,.1);color:var(--accent);padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600">{{ u.flat }}</span>{% else %}<span class="td-muted">—</span>{% endif %}
+          </td>
+          <td><span class="sna-badge {% if u.is_active %}badge-active{% else %}badge-pending{% endif %}">{% if u.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td>
+            <div style="display:flex;gap:6px">
+              <a href="{% url 'admin_edit_resident' u.pk %}" class="btn-sna-warning btn-sna-sm"><i class="fa fa-edit"></i></a>
+              <a href="{% url 'admin_delete_resident' u.pk %}" class="btn-sna-danger btn-sna-sm"><i class="fa fa-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text2)">No residents found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
